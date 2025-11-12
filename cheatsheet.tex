@@ -54,6 +54,8 @@
 \definecolor{codekw}{RGB}{0,92,197}
 \definecolor{codecmt}{gray}{0.35}
 \definecolor{codestr}{RGB}{26,127,55}
+% Docker brand-like blue for notes
+\definecolor{dockerblue}{RGB}{0,123,255}
 \lstset{
   basicstyle=\ttfamily\scriptsize,
   keywordstyle=\bfseries\color{codekw},
@@ -74,33 +76,57 @@
 
 % Title
 \begin{center}
-{\Large Docker CS Cheat Sheet}\\
+{\Large Docker Cheat Sheet}\\
 {\footnotesize Quick Reference --- v1.0 (\today)}
 \end{center}
 
 \vspace{2mm}
 
 % Intro note
-{\footnotesize Compact two-column A4 layout optimized for maximum information density.}
+% {\footnotesize\textcolor{dockerblue}{Compact two-column A4 layout optimized for maximum information density.}}
 
 \section{Getting Started}
 
-Add your content here. Use the \texttt{Code} environment for code examples:
-
-\begin{Code}
-// Example code block
-function example() {
-    return "Hello, World!";
-}
-\end{Code}
-
-\section{Key Concepts}
 
 \begin{itemize}
-  \item \textbf{Concept 1}: Description here
-  \item \textbf{Concept 2}: Description here
-  \item \textbf{Concept 3}: Description here
+  \item Docker facilitates running different versions of the same application without conflicts.
+  \item Docker is not designed for kernel abstraction or virtualization. Because of that, Docker can't run different OS types (e.g., Windows containers on a Linux host).
+  \item Enterprise edition offers additional support and security features.
+  \item A Docker image is a static template for creating Docker containers. A Docker container is a runtime instance of a Docker image.
+  \item Docker shares the host OS kernel, running only the application and its dependencies inside the container.
+  \item Docker containers are more resource-efficient and faster to start than traditional virtual machines.
 \end{itemize}
+
+\section{Docker Commands}
+
+\begin{itemize}
+  \item \texttt{docker ps} -- List all currently running containers
+    \item \texttt{docker ps -a} -- List all containers (including stopped ones)
+    \item \texttt{docker rm <container\_id>} -- Remove a stopped container permanently
+    \item \texttt{docker rm -f <container\_id>} -- Force remove a running container
+    \item \texttt{docker rmi <image\_id>} -- Remove a Docker image from local storage
+    \item \texttt{docker images} -- List all locally stored Docker images
+    \item \texttt{docker pull <image\_name>} -- Download an image from Docker Hub or registry
+    \item \texttt{docker run <image\_name>} -- Create and start a new container from an image
+    \item \texttt{docker run -d <image\_name>} -- Run container in background (detached mode)
+    \item \texttt{docker run -it <image\_name>} -- Run container in interactive mode with terminal
+    \item \texttt{docker run -p 8080:80 <image\_name>} -- Map host port 8080 to container port 80
+    \item \texttt{docker exec -it <container\_id> /bin/bash} -- Execute bash shell inside running container
+    \item \texttt{docker build -t <image\_name> .} -- Build Docker image from Dockerfile in current directory
+    \item \texttt{docker logs <container\_id>} -- Display logs/output from a container
+    \item \texttt{docker logs -f <container\_id>} -- Follow/stream container logs in real-time
+    \item \texttt{docker attach <container\_id>} -- Attach terminal to running container's main process
+    \item \texttt{docker stop <container\_id>} -- Gracefully stop a running container
+    \item \texttt{docker start <container\_id>} -- Start a previously stopped container
+    \item \texttt{docker inspect <container\_id>} -- Display detailed information about a container
+    \item \texttt{docker save <image\_name> > image.tar} -- Save a Docker image to a tar archive
+    \item \texttt{docker load < image.tar} -- Load a Docker image from a tar archive
+    \item \texttt{docker system prune} -- Remove all stopped containers, unused networks, dangling images, and build cache
+\end{itemize}
+
+
+\textcolor{dockerblue}{\textbf{Note:}} \textcolor{dockerblue}{Containers only live as long as the process inside them is running. Once the main process exits, the container stops automatically.} 
+
 
 \subsection{Subsection Example}
 

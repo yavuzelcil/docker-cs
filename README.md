@@ -1,6 +1,6 @@
 # Docker CS Cheat Sheet
 
-A comprehensive Docker CS reference guide in LaTeX format.
+A comprehensive Docker reference guide in LaTeX format.
 
 ## Quick Start
 
